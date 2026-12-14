@@ -1,0 +1,283 @@
+{
+  "mail": [
+    1,
+    0,
+    false,
+    true,
+    0
+  ],
+  "ledger": [
+    [
+      "before",
+      "dispatching",
+      0,
+      true,
+      "delivery_unknown",
+      "Prior invocation outcome is unknown; do not replay this tool call"
+    ],
+    [
+      "after",
+      "dispatching",
+      1,
+      true,
+      "delivery_unknown",
+      "Prior invocation outcome is unknown; do not replay this tool call"
+    ],
+    [
+      "done",
+      "completed",
+      1,
+      false,
+      null,
+      "saved"
+    ],
+    [
+      "known_error",
+      "completed",
+      0,
+      true,
+      null,
+      "invalid"
+    ]
+  ],
+  "protocols": {
+    "anthropic": [
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t1",
+            "name": "ReadFile",
+            "input": {
+              "file_path": "README.md",
+              "limit": 1
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t1",
+            "content": "1\t# GCode 734",
+            "is_error": false
+          }
+        ]
+      }
+    ],
+    "openai": [
+      {
+        "type": "function_call",
+        "name": "ReadFile",
+        "call_id": "t1",
+        "arguments": "{\"file_path\": \"README.md\", \"limit\": 1}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "t1",
+        "output": "1\t# GCode 734"
+      }
+    ],
+    "openai-compat": [
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "t1",
+            "type": "function",
+            "function": {
+              "name": "ReadFile",
+              "arguments": "{\"file_path\": \"README.md\", \"limit\": 1}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "t1",
+        "content": "1\t# GCode 734"
+      }
+    ]
+  },
+  "loop": [
+    {
+      "name": "exists",
+      "calls": 2,
+      "execute": 1,
+      "stop": "completed",
+      "events": [
+        "ToolUseEvent",
+        "UsageEvent",
+        "ToolResultEvent",
+        "TurnComplete",
+        "StreamText",
+        "UsageEvent",
+        "LoopComplete"
+      ],
+      "result": [
+        [
+          "t1",
+          false,
+          "1\t# GCode 734"
+        ]
+      ],
+      "turns": 2,
+      "wire": {
+        "type": "tool_result",
+        "tool_use_id": "t1",
+        "content": "1\t# GCode 734",
+        "is_error": false
+      }
+    },
+    {
+      "name": "missing",
+      "calls": 2,
+      "execute": 1,
+      "stop": "completed",
+      "events": [
+        "ToolUseEvent",
+        "UsageEvent",
+        "ToolResultEvent",
+        "TurnComplete",
+        "StreamText",
+        "UsageEvent",
+        "LoopComplete"
+      ],
+      "result": [
+        [
+          "t1",
+          true,
+          "Error: file not found: demo/README.md"
+        ]
+      ],
+      "turns": 2,
+      "wire": {
+        "type": "tool_result",
+        "tool_use_id": "t1",
+        "content": "Error: file not found: demo/README.md",
+        "is_error": true
+      }
+    },
+    {
+      "name": "aborted",
+      "calls": 1,
+      "execute": 0,
+      "stop": "failed",
+      "events": [
+        "ToolUseEvent",
+        "ErrorEvent"
+      ],
+      "result": []
+    }
+  ],
+  "discover": [
+    [
+      903,
+      [
+        "ReadFile",
+        "ToolSearch"
+      ],
+      [
+        "mcp_billing_lookup",
+        "mcp_billing_list"
+      ],
+      "39ae86aed1"
+    ],
+    [
+      1053,
+      [
+        "ReadFile",
+        "ToolSearch",
+        "mcp_billing_lookup"
+      ],
+      [
+        "mcp_billing_list"
+      ],
+      "9ddf9fdcf1"
+    ],
+    [
+      1053,
+      [
+        "ReadFile",
+        "ToolSearch",
+        "mcp_billing_lookup"
+      ],
+      [
+        "mcp_billing_list"
+      ],
+      "9ddf9fdcf1"
+    ]
+  ],
+  "budget": [
+    [
+      [
+        50000
+      ],
+      [],
+      50000
+    ],
+    [
+      [
+        50001
+      ],
+      [
+        "t1"
+      ],
+      50001
+    ],
+    [
+      [
+        50000,
+        50000,
+        50000,
+        50000
+      ],
+      [],
+      200000
+    ],
+    [
+      [
+        50000,
+        50000,
+        50000,
+        50000,
+        1
+      ],
+      [
+        "t1"
+      ],
+      200001
+    ],
+    [
+      [
+        50000,
+        50000,
+        50000,
+        50000,
+        50000
+      ],
+      [
+        "t1",
+        "t2"
+      ],
+      250000
+    ]
+  ],
+  "t": [
+    95000,
+    105000
+  ],
+  "recall": [
+    "user/export.md",
+    "user/r0.md",
+    "user/r1.md",
+    "user/r2.md",
+    "user/r3.md",
+    "user/r4.md",
+    "user/r5.md"
+  ]
+}

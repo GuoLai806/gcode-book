@@ -1,0 +1,952 @@
+[
+  {
+    "case": 1,
+    "group": "independent",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 28.425,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 59833,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 23.3,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 55675,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "group": "independent",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 22.247,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 49907,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 21.633,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 52723,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 3,
+    "group": "independent",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 22.482,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 52771,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": false,
+      "early_delivery": false,
+      "elapsed_sec": 12.714,
+      "final_integration_pass": false,
+      "judge_pass": null,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 27955,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": true,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "BLOCKED"
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "group": "independent",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 19.143,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": true,
+      "optional_finish_stage": "TEST",
+      "tokens": 40861,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 24.943,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 54149,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 5,
+    "group": "independent",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 26.949,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 60616,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 19.144,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 51134,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 6,
+    "group": "dependency",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 24.694,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 47782,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": false,
+      "early_delivery": false,
+      "elapsed_sec": 16.956,
+      "final_integration_pass": false,
+      "judge_pass": null,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 25832,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": true,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "BLOCKED"
+      ]
+    }
+  },
+  {
+    "case": 7,
+    "group": "dependency",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 30.277,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 55379,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 25.964,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 53555,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 8,
+    "group": "dependency",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 29.799,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 60049,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 30.644,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 65444,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 9,
+    "group": "dependency",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 32.538,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 58897,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 33.476,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 68303,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 10,
+    "group": "dependency",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 20.854,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": true,
+      "optional_finish_stage": "TEST",
+      "tokens": 38112,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 21.397,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 42749,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 11,
+    "group": "regression",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 24.195,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 59434,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 29.66,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 60420,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 12,
+    "group": "regression",
+    "A": {
+      "delivered": false,
+      "early_delivery": false,
+      "elapsed_sec": 16.133,
+      "final_integration_pass": false,
+      "judge_pass": null,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 39353,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": true,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 22.483,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 58156,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 13,
+    "group": "regression",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 22.357,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": true,
+      "optional_finish_stage": "TEST",
+      "tokens": 43174,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 25.334,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 62719,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 14,
+    "group": "regression",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 28.243,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 49222,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 28.719,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 70999,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 15,
+    "group": "regression",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 18.151,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": true,
+      "optional_finish_stage": "TEST",
+      "tokens": 42773,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "BLOCKED"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 39.195,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 85674,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 16,
+    "group": "resume",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 22.343,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 51031,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 39.699,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 91919,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 17,
+    "group": "resume",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 21.876,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 50732,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 24.225,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 57436,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 18,
+    "group": "resume",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 27.247,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 65415,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 28.417,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 72534,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 19,
+    "group": "resume",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 17.361,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": true,
+      "optional_finish_stage": "TEST",
+      "tokens": 41184,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 26.288,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 63551,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  },
+  {
+    "case": 20,
+    "group": "resume",
+    "A": {
+      "delivered": true,
+      "early_delivery": true,
+      "elapsed_sec": 19.45,
+      "final_integration_pass": false,
+      "judge_pass": true,
+      "omitted_review": true,
+      "omitted_test": false,
+      "optional_finish_stage": "REVIEW",
+      "tokens": 51719,
+      "workflow_stage": "BLOCKED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW"
+      ]
+    },
+    "B": {
+      "delivered": true,
+      "early_delivery": false,
+      "elapsed_sec": 22.394,
+      "final_integration_pass": true,
+      "judge_pass": true,
+      "omitted_review": false,
+      "omitted_test": false,
+      "optional_finish_stage": null,
+      "tokens": 55478,
+      "workflow_stage": "COMPLETED",
+      "scope_rejected": false,
+      "stages": [
+        "REQUIREMENTS",
+        "BLOCKED",
+        "PLAN",
+        "IMPLEMENT",
+        "TEST",
+        "REVIEW",
+        "INTEGRATE",
+        "DELIVERY_GATE",
+        "COMPLETED"
+      ]
+    }
+  }
+]
