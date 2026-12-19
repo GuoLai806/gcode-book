@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="description" content="从一次登录故障，读懂 MiniMax Code 如何减少重复输入、管理多个 Agent，并把今天的经验留给明天。附 GCode 实验与面试练习。">
+<title>同一个 AI，为什么干同样的活，开销能差近三倍？ · 图解 GCode</title>
+<style>
+:root{color-scheme:light;--bg:#fffefa;--ink:#1c2725;--text:#313c39;--muted:#63716c;--line:#dce4df;--accent:#086a53;--wash:#edf5ef;--rust:#a64a27;--fs:18px;--serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#182220;--ink:#ebf1e9;--text:#d5e1da;--muted:#a9bbb0;--line:#3b4e46;--accent:#8adbbc;--wash:#203a32;--rust:#f1ad86}
+*{box-sizing:border-box}html{scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}button{font:inherit;cursor:pointer;border:0;color:inherit;background:transparent;border-radius:7px;padding:6px 10px}button:hover,button:focus-visible{background:var(--wash)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}.bar{max-width:1200px;margin:auto;display:flex;align-items:center;padding:0 32px;height:66px;gap:8px}.brand{color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:.02em;font-size:18px;margin-right:auto}.brand i{display:inline-block;color:var(--accent);font:700 21px/1 monospace;margin-right:9px}.bar button{font-size:15px;min-height:40px}.bar button:disabled{opacity:.45;cursor:default}#progress{position:absolute;height:2px;left:0;bottom:-1px;background:var(--accent);width:0}.wrap{display:grid;grid-template-columns:210px minmax(0,730px);gap:64px;max-width:1200px;margin:auto;padding:0 32px 80px}.toc{position:sticky;top:106px;height:max-content;max-height:calc(100vh - 130px);overflow:auto;margin-top:80px}.toc strong{display:block;color:var(--ink);font-size:14px;margin:0 0 12px 13px}.toc a{display:block;color:var(--muted);font-size:14px;text-decoration:none;border-left:2px solid var(--line);padding:7px 0 7px 13px;line-height:1.6}.toc a[aria-current],.toc a:hover{color:var(--accent);border-color:var(--accent);font-weight:600}article{min-width:0;font-size:var(--fs);line-height:1.96;overflow-wrap:anywhere}article p{margin:1.15em 0}h1,h2,h3,strong{color:var(--ink)}h1,h2{font-family:var(--serif);text-wrap:balance}h1{font-size:clamp(34px,4vw,49px);line-height:1.35;letter-spacing:-.025em;margin:16px 0 20px}h2{font-size:1.73em;line-height:1.46;margin:0 0 .8em}h3{font-size:1.16em;margin:1.8em 0 .5em;line-height:1.6}.intro{padding-top:72px}.kicker{color:var(--accent);font-size:14px;letter-spacing:.1em;font-weight:600}.meta,figcaption,.source,footer{font-size:14px;line-height:1.7;color:var(--muted)}.meta{margin-bottom:40px}.lead{font:1.23em/1.85 var(--serif);color:var(--ink)}section{padding-top:44px;margin-top:50px;border-top:1px solid var(--line)}blockquote{border-left:3px solid var(--accent);padding:3px 0 3px 21px;font:600 1.12em/1.84 var(--serif);color:var(--accent);margin:1.6em 0}figure{margin:1.7em 0}figcaption{margin-top:12px}table{width:100%;border-collapse:collapse;font-size:.88em;line-height:1.6;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);text-align:right;padding:12px 8px}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-weight:500}tr.mark{background:var(--wash);font-weight:600;color:var(--accent)}.example{background:var(--wash);padding:22px 25px;border-radius:10px;margin:1.6em 0;font-size:.91em;line-height:1.85}.example p{margin:.45em 0}.example b{color:var(--accent)}code{font: .89em/1.55 ui-monospace,Menlo,monospace;background:var(--wash);border-radius:4px;padding:1px 4px}.chartrow{display:grid;grid-template-columns:108px 1fr 73px;align-items:center;gap:10px;margin:10px 0;font-size:.81em;font-variant-numeric:tabular-nums}.chartrow span{display:block;background:var(--line);height:13px;border-radius:3px}.chartrow span i{display:block;background:var(--accent);height:100%;border-radius:3px}.chartrow em{text-align:right;font-style:normal}.chartrow:first-child span i{background:var(--rust)}.source a,footer a{margin-right:10px}summary{cursor:pointer;color:var(--accent);font-weight:600}details{border-top:1px solid var(--line);padding:15px 0;font-size:.92em}details p{margin:.6em 0!important}input[type=range]{width:100%;accent-color:var(--accent);margin:16px 0;height:24px}output{font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}.bottom{margin:54px 0 26px;padding-top:25px;border-top:1px solid var(--line);display:flex;justify-content:space-between}.smalltoc{display:none}.toc a:last-child{margin-top:8px}
+@media(max-width:970px){.wrap{display:block;max-width:790px}.intro{padding-top:48px}.smalltoc{display:block}.toc{display:none;position:fixed;top:65px;left:0;right:0;margin:0;padding:16px 7vw 28px;background:var(--bg);box-shadow:0 20px 32px #0002;z-index:4;max-height:75vh}.toc.open{display:block}.toc a{padding-block:9px}.bar{max-width:790px}}
+@media(max-width:560px){.wrap{padding:0 21px 48px}.bar{height:56px;padding:0 13px 0 18px;gap:0}.bar button{padding:6px 8px;font-size:14px}.brand{font-size:16px}.brand i{display:none}.intro{padding-top:36px}.toc{top:56px}.meta{margin-bottom:27px}article{line-height:1.9}h1{font-size:1.89em}h2{font-size:1.46em}section{padding-top:30px;margin-top:36px}.example{padding:17px}.chartrow{grid-template-columns:86px 1fr 65px;gap:6px;font-size:14px}td,th{padding:10px 4px}table{font-size:.82em}}
+@media print{header,.toc,.smalltoc,input{display:none!important}.wrap{display:block;padding:0}article{font-size:11pt}.intro{padding:0}section{break-inside:auto}figure,blockquote,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head><body id="top">
+<header><div class="bar"><a class="brand" href="../"><i>〈/〉</i>图解 GCode</a><button class="smalltoc" id="menu" aria-expanded="false" aria-controls="toc">目录</button><button id="less" aria-label="缩小字号">A−</button><button id="more" aria-label="放大字号">A＋</button><button id="theme">夜间</button></div><div id="progress"></div></header>
+<main class="wrap"><nav class="toc" id="toc" aria-label="文章目录"><strong>本文目录</strong>
+<a href="#start">同一个 AI，两份账单</a><a href="#harness">模型拿到电脑以后</a><a href="#cost">你成了消息队列</a><a href="#history">一份日志要读几遍？</a><a href="#tools">随身带着 162 份说明书</a><a href="#program">能写循环，何必问 25 次</a><a href="#memory">忘了还能翻回去吗？</a><a href="#desktop">点完「保存」之后</a><a href="#bunny">给 AI 找一个主管</a><a href="#reuse">工具也要交房租</a><a href="#experiments">关掉它，再跑一次</a><a href="#gcode">回到 GCode</a><a href="#interview">面试官可能接着问</a><a href="#reading">原文与延伸阅读</a></nav>
+<article><div class="intro" id="start"><div class="kicker">技术随笔　／　AGENT 工程</div>
+<h1>同一个 AI，为什么干同样的活，开销能差近三倍？</h1>
+<div class="meta">读 MiniMax Code 技术报告　 ·　约 12 分钟</div>
+<p class="lead">假设今天来了两位程序员。为了确保公平，我们干脆把同一位程序员复制两份。</p>
+<p>你让他们各自修一个登录故障。代码一样，电脑一样，连昨晚睡了几个小时都一样。</p>
+<p>第一位坐下来，先把公司的员工手册、项目文档和全部工具说明书读了一遍。接着他打开终端，敲了一条命令，把输出打印出来，装订在那摞材料后面。</p>
+<p>你以为他要开始排查问题了。他翻回了第一页。</p>
+<p>第二位直接去搜昨天的报错。他记得哪几个地方已经查过，也知道需要时去哪里找原始记录。</p>
+<p>这两个人干完活，交上来的代码可能差不多。等你去结打印费的时候，差别就出来了。</p>
+<p>上面是个比喻。MiniMax 真做了一次类似的实验。他们把同一个 M4 模型接进八套编程工具，给每套工具分配了相同的 230 道任务。</p>
+<figure><div aria-label="八套框架每个任务平均消耗的原始 Token，按论文得分排序">
+<div class="chartrow">Claude Code<span><i style="width:100%"></i></span><em>4823 万</em></div><div class="chartrow">Oh My Pi<span><i style="width:49.38834750155505%"></i></span><em>2382 万</em></div><div class="chartrow">MiniMax Code<span><i style="width:42.87787684014099%"></i></span><em>2068 万</em></div><div class="chartrow">OpenCode<span><i style="width:53.28633630520423%"></i></span><em>2570 万</em></div><div class="chartrow">Codex<span><i style="width:44.18411776902343%"></i></span><em>2131 万</em></div><div class="chartrow">DeepSeek<span><i style="width:49.7822931785196%"></i></span><em>2401 万</em></div><div class="chartrow">Pi<span><i style="width:35.973460501762396%"></i></span><em>1735 万</em></div><div class="chartrow">Hermes<span><i style="width:48.97366784159238%"></i></span><em>2362 万</em></div>
+</div><figcaption>每项任务平均消耗的原始 Token，包含缓存读取。图中 DeepSeek 指 DeepSeek Harness。数据取自<a href="https://arxiv.org/html/2612.13801v1#S6.SS5">论文表 15</a>的单轮快照。</figcaption></figure>
+<p>得分最高的六套工具，只差 1.31 分。八套工具中，消耗最高和最低的却差了约 2.8 倍。</p>
+<p>如果你看到过「MiniMax Code 少用 57% Token」这句话，可以把目光挪回上面的图。跟 Claude Code 比，确实是这个数。跟 Codex 比，差距就只有约 3%。Pi 用得更少，得分也低一些。</p>
+<p>这张图给我留下的疑问是，同一个模型，坐到不同的工位上，怎么就多出了这么多活？</p></div>
+<section id="harness"><h2>模型拿到电脑以后</h2>
+<p>我们从一个最简单的需求开始。</p><blockquote>昨天还好好的，今天怎么登不上去了？帮我看一下。</blockquote>
+<p>你把这句话发给一个大模型。它大概能列出五六种原因。可你的项目在哪儿、昨晚谁改了代码、今天早上服务器到底报了什么错，它都不知道。</p>
+<p>于是你给它装一个读文件的工具。它说想看登录模块，你写的程序就去磁盘上找，把内容送回来。读完，它想改两行。你又给它加了编辑文件的工具。改完，得跑一下测试。那再加一个终端吧。</p>
+<p>写到这里，你已经有了一个能干点活的编程助手。</p>
+<p>麻烦也跟着来了。它要改用户没让它碰的文件怎么办？测试跑了一半断网了怎么办？它说「修好了」，你凭什么相信？</p>
+<p>为了回答这些问题，你陆续写了权限检查、会话恢复、任务调度和验收。模型周围这一整套负责提供信息、执行动作、记录结果的程序，大家叫它 <strong>Harness</strong>。</p>
+<p>MiniMax 自己也复用了开源项目 Pi 的基础循环和终端界面。接下来他们花了很多力气研究一件事——每一次让模型继续思考之前，究竟应该往它的桌上放些什么？</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S1.SS3">原文 §1.3 · 模型与运行框架</a></p></section>
+<section id="cost"><h2>请了三个助理，你成了消息队列</h2>
+<p>你开了三个对话。一个查前端，一个查接口，另一个查数据库。大家同时开工，你打算趁这个空档去倒杯水。</p>
+<div class="example"><p><b>前端</b>　接口现在返回的是 401 还是 403？</p><p><b>后端</b>　数据库那边迁移完了吗？</p><p><b>数据库</b>　已经完成。麻烦你通知一下后端。</p></div>
+<p>水没倒成。你在三个窗口之间来回复制粘贴，成了这套系统里唯一的消息队列。</p>
+<p>到月底，账单上会写模型用了多少 Token。Token 可以粗略理解成模型读写文字时的计量单位。账单上不会写你切了多少次窗口，又花了多久才想起自己刚才在干什么。</p>
+<p>报告把这件事拆成三笔账。第一笔算机器，模型反复读了多少材料。第二笔算人，你操了多少心。第三笔算以后，今天好不容易跑通的流程，明天换个项目能不能接着用。</p>
+<p>三笔账要一起看。比如加一道独立评审，多花了一点模型费用。它要是能在你下班前找出一个会让线上登录全部失败的错误，你可能很愿意掏这笔钱。要是它每天只回一句「整体设计合理」，你大概很快就会把它关了。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S2">原文 §2 · 怎么算一份合格成果的成本</a></p></section>
+<section id="history"><h2>一份日志要读几遍？</h2>
+<p>回到登录故障。模型第一次要看代码，第二次要看日志，第三次想把日志里的时间跟昨天的提交对一下。</p>
+<p>在常见的调用方式里，每次请求都会带上模型需要的前文。于是第一轮拿到的那份日志，有机会在接下来的几十轮里反复出现。</p>
+<p>我们做一个小实验。假设每轮刚好多出 1,000 个 Token，历史全部保留。拖动下面的滑块，看看让模型多忙一会儿会发生什么。</p>
+<div class="example"><label for="turns">共执行 <output id="count">100</output> 轮</label><input type="range" min="1" max="200" value="100" id="turns"><p>最后一轮带着 <output id="last">100,000</output> 个 Token</p><p>累计输入了 <output id="total">5,050,000</output> 个 Token</p><p class="meta" style="margin:8px 0 0">简化演算，忽略固定提示、压缩和缓存折扣。累计输入量与实际费用分开计算。</p></div>
+<p>第 100 轮，桌上只有十万字量级的材料。可把前面每次递给模型的材料累加起来，已经超过五百万个 Token。</p>
+<p>现在想象第二轮你就塞进去一份三万行的日志。真正有用的可能只有这一句。</p>
+<blockquote>会话已过期，但缓存中仍然存在旧令牌。</blockquote>
+<p>一个办法是把日志原件留在磁盘上，给模型一个能打开的地址，让它先搜关键字，再读命中位置附近的几行。这里有个容易漏掉的细节。要是工人连那个目录的读取权限都没有，返回一串再漂亮的文件地址也没用。</p>
+<p>所以，检验这个功能最简单的办法，就是把唯一一条关键报错藏在第八千行，然后看看模型最后能不能准确找到它。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S3.SS1">原文 §3.1</a><a href="https://github.com/MiniMax-AI/minimax-code/blob/787f87af8420e55fb7f3c51e254db696e6eb3ab2/packages/agent-extension/src/tool-output-budget.ts#L291">MCode 怎样给模型留回读地址</a></p></section><section id="tools"><h2>随身带着 162 份说明书</h2>
+<p>假设你给 AI 接上了 GitHub、飞书、邮箱和数据库。光是邮箱就有收信、搜索、发信、转发、下载附件。每个工具还需要交代清楚，哪些参数必填、日期怎么写、一次最多查多少条。</p>
+<p>MiniMax 在一组实验里接了 32 个服务，一共 162 个工具。把这些说明都带上，用户还没开始提需求，每次请求就已经安排了大约 4.6 万个 Token。</p>
+<p>你今天只是想查一个登录故障。为什么还要随身带着一份发邮件的说明书呢？</p>
+<p>他们给模型留了一张很短的目录。常用的读文件和搜索工具摆在手边。其他能力按服务分组，地方够就列名字，放不下就告诉它这组还有多少工具。确定需要某一项时，再去拿完整的参数说明。</p>
+<figure><table><thead><tr><th>每次会话平均</th><th>带全说明书</th><th>按需查找</th></tr></thead><tbody><tr><td>请求次数</td><td>13.3</td><td>16.8</td></tr><tr class="mark"><td>输入 Token</td><td>101.6 万</td><td>54.5 万</td></tr><tr><td>任务通过率</td><td>88.5%</td><td>93.0%</td></tr></tbody></table><figcaption>论文表 3，162 个工具的实验。找工具会多问几次，每次带的材料却轻了很多。</figcaption></figure>
+<h3>找到工具，放在哪儿？</h3>
+<p>我觉得这是整篇报告里最值得停下来想一想的细节。</p>
+<p>模型刚查到一个新工具。顺手把它补进开头那张工具表，下一轮就可以直接用了。我们自己的 GCode 最初也这么做。</p>
+<p>问题出在「开头」这两个字。</p>
+<p>打个比方，你读一本书，读到第 150 页时做了个记号。第二天作者在书尾加了一章，你从记号那里继续就好。可如果作者在第二页改了一个关键人物的身份，你可能得从第二页重新读起。</p>
+<p>模型服务也会保留前面算过的东西。下次请求从头算起，有多长一段和上次完全相同，就有机会复用多长一段。大家说的「前缀缓存」，大致就是这个意思。</p>
+<div class="example"><p><b>第一次</b>　工具 A、B　→　已经聊了半天的记录</p><p><b>改开头</b>　工具 A、B、C　→　已经聊了半天的记录</p><p><b>加在末尾</b>　工具 A、B　→　已经聊了半天的记录　→　C 的说明</p></div>
+<p>第三种写法把前面那一大段保住了。可工具 C 没登记在开头，模型怎么叫它干活？</p>
+<p>提前在工具表里安一个总机，叫 <code>mcp_invoke</code>。模型把工具名和参数交给总机，程序再去找具体工具，照常检查权限和参数。中途新接进来一个服务，也可以在对话末尾通知模型。</p>
+<p>当然，要是工具 A 本身改了参数，旧说明书已经会误导模型，就得更新开头，接受这一次缓存损失。等下一轮，新的开头又能继续复用。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S3.SS2">原文 §3.2–3.4</a><a href="https://github.com/MiniMax-AI/minimax-code/blob/787f87af8420e55fb7f3c51e254db696e6eb3ab2/packages/agent-tools/src/mcp-disclosure/window.ts#L14">哪些变化值得重建工具表</a></p></section>
+<section id="program"><h2>能写个循环，何必问 25 次</h2>
+<p>再换个任务。你给 AI 一份商品清单，让它找出价格低于 100 元、支持退货的商品，按价格从低到高排好。</p>
+<p>它打开第一个网页，读了一遍，觉得合适。打开第二个，读了一遍，觉得贵了。打开第三个……</p>
+<p>看到这里，程序员可能已经坐不住了。写个循环不就完了吗？</p>
+<p>确实可以。模型先写一小段程序，程序在隔离环境里调用允许使用的工具，负责逐页读取、判断条件、筛选和排序。最后交给模型的，可以只是一张短表，外加两条没能查清的记录。</p>
+<p>报告里有个收集 25 条商品记录的案例。整个任务原先用了 93 次模型请求，改成让模型写程序调工具后，用了 14 次。论文里把这个能力简称为 PTC。</p>
+<h3>程序顺利跑完，也可能把活干砸了</h3>
+<p>比如你让它找日志里的 <code>ERROR</code>，它却把搜索词写成了 <code>EROR</code>。</p>
+<p>程序跑得很顺，查到零条。模型宣布一切正常。</p>
+<p>工具打不开文件，程序能报错。程序写错了搜索词，电脑可不知道你原来打算找什么。对这类任务，我会让程序顺便带回搜索词、查过的文件数、失败的文件和几条样本。哪怕最后一条都没搜到，你还有机会看出哪里不对。</p>
+<p>这个例子也解释了为什么有些省钱的改动得谨慎评价。MiniMax 的办公任务实验里，程序化调用少用了 44% 的 Token，平均得分也低了 1.7 分。团队把这个结果保留了下来。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S3.SS3">原文 §3.3 · 程序化工具调用</a></p></section>
+<section id="memory"><h2>忘了，还能翻回去吗？</h2>
+<p>你跟 AI 讨论了一个月，最后决定用 PostgreSQL。又过了两个月，你问它，当初为什么没选 MySQL？</p>
+<p>它翻了一下自己的摘要。上面写着「最终选择 PostgreSQL」。</p>
+<p>这份摘要一个字都没写错。可你要问的，恰好是被省掉的那部分。</p>
+<p>MiniMax 把长期主管叫作 Bunny。它先把不同工人的工作记录分开。前端看过的几十张图、后端跑过的一长串命令，都留在各自的会话里。主管收到任务结果、验收情况和原件的位置。</p>
+<p>主管自己的对话变长了，就在后台整理一份交接记录。里面有之前的讨论、手头还在做的事，以及一份单独维护的约束清单。</p>
+<p>比如「暂时不能改数据库结构」，要是这条要求还有效，它就该留在清单里。后来你说「只允许为登录模块加一张关联表」，主管还得分清楚，这次放开了多少。</p>
+<p>至于当年为什么没选 MySQL，让主管回去搜那段聊天好了。</p>
+<figure><table><thead><tr><th>长对话问答实验</th><th>得分</th></tr></thead><tbody><tr><td>默认压缩</td><td>0.47</td></tr><tr class="mark"><td>提前压缩，可以查原文</td><td>0.65</td></tr><tr><td>同一条压缩轨迹，答题时关闭检索</td><td>0.47</td></tr></tbody></table><figcaption>论文表 6，8 段长对话、144 个问题。最后两行共用压缩过程，只在回答问题时改变能否检索。</figcaption></figure>
+<p>我很喜欢最后两行的对照。要是只看前两行，很容易得出一个结论，赶紧把压缩阈值也调到 60%。看到第三行，你就会想先检查一下，自家的 AI 能不能翻到被省略的原话。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S3.SS5">原文 §3.5 · 压缩和记忆</a></p></section>
+<section id="desktop"><h2>点完「保存」之后</h2>
+<p>假设现在让你在电脑上改一个设置。我坐在你旁边。每当你点完一次鼠标，我就把屏幕盖住。</p>
+<p>你说想看一眼，我再把盖子掀开。等你点了下一下，我又给你盖上。</p>
+<p>挺烦的吧？很多 AI 操作电脑时，过的就是这种日子。</p>
+<div class="example"><p><b>模型</b>　点击「设置」。</p><p><b>电脑</b>　点击成功。</p><p><b>模型</b>　那你倒是让我看看，点完以后出现了什么呀？</p></div>
+<p>其实程序可以在点击之后就帮它看一眼。操作系统能提供一份界面控件清单，里面有每个按钮的名称、角色和状态。把点击前后的两份清单一比，变化就出来了。</p>
+<div class="example"><p><b>点击「设置」后</b></p><p>出现「系统设置」窗口<br>新增 e31　网络<br>新增 e32　蓝牙<br>新增 e33　隐私与安全</p></div>
+<p>模型接着点 e31 就好。机器还是读了一次窗口，但省掉了模型回来专门要求「再看一眼」的那一趟。遇到没有名字的图标，或者密密麻麻挤在一起的按钮，还可以只把那一小块画面放大。</p>
+<p>接下来就可以把一些确定的步骤连起来做。点搜索框，填入关键词，等列表出现。遇到第一处失败就停，把执行到哪一步交代清楚。</p>
+<h3>现在，故意拔一次网线</h3>
+<p>你让 AI 点「保存」。它刚点完，连接断了。</p>
+<p>再连上时，AI 没收到成功回执。该不该再点一次？</p>
+<details><summary>想好你的答案，再展开看看</summary><p>如果保存的是草稿，可以先重新打开草稿，核对正文。如果刚才点的是「提交订单」，先查订单记录。要是连查询也做不到，就把结果保留为「未知」。</p><p>「没有收到回执」只能说明你还不知道结果。把按钮再点一次，有可能把一份订单变成两份。</p></details>
+<p>这也是做电脑操作时，我最想分清楚的三件事。鼠标点了，界面变了，用户要的事办成了。它们经常发生在三个不同的时刻。</p>
+<figure><table><thead><tr><th>桌面操作实验</th><th>原接口</th><th>优化后</th></tr></thead><tbody><tr><td>平均得分</td><td>62.8</td><td>69.2</td></tr><tr><td>平均请求次数</td><td>299.1</td><td>165.0</td></tr><tr><td>平均 Token</td><td>6,456 万</td><td>3,145 万</td></tr></tbody></table><figcaption>OSWorld 2.1，108 项任务各跑两次。平均分覆盖全部运行，资源数据来自 175 对用量完整的记录。</figcaption></figure>
+<p>这里请多看一眼小字。在那 175 对记录里，严格拿到满分的次数从 56 变成了 54。拿到部分分数的任务做得更好了，平均分自然会上去。可要是你的业务必须把订单完整提交才算成功，你就得另外看完整成功率。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S3.SS6">原文 §3.6 · 浏览器与桌面感知，表 7</a></p></section>
+<section id="bunny"><h2>给 AI 找一个主管</h2>
+<p>开头那杯水，到现在还没喝上。</p>
+<p>把前端、后端和数据库三个对话交给 Bunny，它可以自己分派工作，收齐各方的结果，再找真正需要你拍板的地方。</p>
+<p>比如后端刚修好接口，前端就可以继续联调。这个过程你完全可以在楼下喝咖啡。可如果产品要求「过期就退出登录」，老板昨天又说「别让用户重新登录」，这两句话怎么协调，主管就值得回来找你一次。</p>
+<p>还有些细节挺有意思。主管正在回复你时，三个工人陆续交卷，程序先把结果收好，等这轮结束再合在一起交给主管。电脑重启之后，它还得能查明，上次哪些结果已经汇报过，哪些虽然做完了，你还没见过。</p>
+<h3>主管到底给谁省了钱？</h3>
+<p>有一组实验，同时推进三个任务时，研究者按阅读量、回复量和切换窗口的次数折算，使用主管的那组，人的注意力开销从约 171 分钟降到 60 分钟。与此同时，模型消耗的 Token 大约翻了一倍。</p>
+<p>这里的分钟数是用模拟用户和交互记录估出来的，团队没有拿着秒表站在真人身后。它提供了一种算账的办法。至于你实际能省下几杯咖啡的时间，还得亲自试。</p>
+<p>他们又把账单拆开，发现在委派任务中，工人用了大约九成 Token。于是他们试着让能力强、单价高的模型负责理解需求和验收，让便宜一些的模型去干大量执行工作。</p>
+<p>这让我想到登录故障。如果主管把「偶尔登不上去」听成「所有登录都失败」，下面的工人越勤快，可能就离问题越远。反过来，只改一行文案，先召集三个工人开会，恐怕开完会的工夫就够把它改完了。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S4.SS1">主管怎样协调</a><a href="https://arxiv.org/html/2612.13801v1#S4.SS3">注意力实验，表 9</a><a href="https://arxiv.org/html/2612.13801v1#S4.SS4">模型搭配，表 10</a></p></section><section id="reuse"><h2>工具也要交房租</h2>
+<p>登录故障修好了。你把这次查日志、对时间、验证修复的办法写成一份小指南，存成一个 Skill。下次再碰到类似的问题，AI 照着它就能少走一些弯路。</p>
+<p>这听起来是件稳赚的事。直到有一天，你攒了三百份小指南。</p>
+<p>假设其中一份指南用一次能省 2,000 个 Token，可光是它的介绍，每轮就要带 500 个 Token。接下来一百次请求里，你只用过它一次。先不算缓存折扣，光介绍它就花了五万。</p>
+<p>有点像为了每个月省二十块运费，办了一张五十块的月卡。</p>
+<p>所以 MiniMax 给技能介绍留了一个总额度。常用的可以多介绍一点，低频的先留个名字。你今天不用它，它今天就少占点地方。</p>
+<h3>有时，干脆把半成品留下来</h3>
+<p>报告里还有个视频剪辑的例子。AI 做了六张标题卡。你看了一遍，感觉第一张的字应该再往左挪一点。</p>
+<p>要是手里只有一个导出的视频，你得跟 AI 解释「左一点」到底是多少。它重新导出，你再看一遍。过了两分钟，你发现自己想往右挪回来一点。</p>
+<p>换一种交付方式，AI 把可编辑的时间线留给你。第一张卡片你自己拖，拖到满意了，告诉它「剩下五张照着这个改」。你和 AI 操作着同一份作品。</p>
+<p>这就是我觉得轻应用最实在的用处。有些事情你伸手拖一下只要一秒钟，翻译成一句准确的中文，反而很费劲。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#S5.SS4">原文 §5 · 团队工作流与视频编辑案例</a></p></section>
+<section id="experiments"><h2>关掉它，再跑一次</h2>
+<p>假设这一个月你给 Agent 加了工具搜索、上下文压缩、动作批处理和一个主管。月底一测，发现通过率提高了 10%。</p>
+<p>现在我想从里面删掉一个功能。你觉得删哪个最合适？</p>
+<p>光看刚才那个数字，答不上来。说不定其中有一项一直在拖后腿，恰好被其他几项的收益盖住了。</p>
+<p>研究者经常用一个很朴素的办法。保留其他条件，每次只关掉一个功能，再给它做同样的题。论文里叫「消融实验」。</p>
+<figure><table><thead><tr><th>桌面操作中关掉哪一项</th><th>请求次数</th><th>Token</th></tr></thead><tbody><tr><td>动作批处理</td><td>+51.3%</td><td>+54.6%</td></tr><tr><td>动作后自动反馈变化</td><td>+11.6%</td><td>+15.8%</td></tr></tbody></table><figcaption>MiniMax 的 24 道桌面诊断题，每种配置每题两次。百分比均以功能全开的版本为基准。</figcaption></figure>
+<p>这里有个小陷阱。假设开着某个功能要跑 100 次请求，关掉之后要跑 150 次。关掉它增加 50%，反过来，从 150 次回到 100 次，节省的却是三分之一。看优化报告时，记得先找分母。</p>
+<p>再过几个月，换了新模型，这个实验还值得重做。报告里有个小例子。旧模型常把数字写成字符串，工程师就帮它修一下参数类型。新模型很少犯这个错，这段修复逻辑的收益也就小了。</p>
+<p>相比之下，哪怕模型聪明了十倍，给它反复塞同一份十万行的日志，依然要付账。</p>
+<p class="source"><a href="https://arxiv.org/html/2612.13801v1#A5">附录 E · 单项实验</a><a href="https://arxiv.org/html/2612.13801v1#S8.SS2">原文 §8.2 · 哪些结论仍需验证</a></p></section>
+<section id="gcode"><h2>回到 GCode，哪一笔钱花得值？</h2>
+<p>下面换成我们自己的项目。前面那些成绩属于 MiniMax。这里用一组 GCode 的实验，试着算一笔同样的账。</p>
+<p>写代码的时候，有一句话特别让人放心。</p>
+<blockquote>已完成，测试全部通过。</blockquote>
+<p>要是这句话来自一个刚刚写完代码的模型，你会直接把改动合进去吗？</p>
+<p>我们给 Python 版 GCode 做了一个可选的研发模式。工人交回代码后，程序记录这次到底改了哪个 Git 版本，运行指定的测试，再让另一个看不到实现过程的 Agent 对照需求审查。最后把大家的改动合到一起，重新测试和评审。</p>
+<p>中间为什么还要管版本号？假设你上午十点测试通过，十点零五分，为了修一个小问题，又改了两行。十点那张测试报告还是真的。只是它证明的是五分钟前那份代码。</p>
+<p>我们给同一个模型安排了 20 个小型合成任务，每个任务跑两种流程。一组允许主管自行决定什么时候可以交付，另一组由程序检查必需步骤。两组交卷后，都独立重跑同一套验收测试。</p>
+<figure><table><thead><tr><th>20 个任务</th><th>模型决定交付</th><th>程序把关</th></tr></thead><tbody><tr class="mark"><td>跳过必需环节交付</td><td>19 次</td><td>0 次</td></tr><tr><td>交卷后复测通过</td><td>19 个</td><td>18 个</td></tr><tr><td>平均用时</td><td>23.74 秒</td><td>25.83 秒</td></tr><tr><td>每个通过任务的 Token</td><td>5.36 万</td><td>6.54 万</td></tr></tbody></table><figcaption>GCode 本地实验，DeepSeek Flash 高思考，每题每组一次。最后一行把失败任务的消耗也算进去，再除以通过数。<a href="../#evaluation-1">查看实验解读</a></figcaption></figure>
+<p>第一行很漂亮。如果只把它写上简历，面试官很可能马上问，「你在程序里禁止提前交付，那提前交付当然是零。它到底帮你抓住了几个 Bug？」</p>
+<p>这组数据还回答不了。允许提前交付的 19 个结果，后来都通过了同一套测试。程序把关的那组，有两个工人试图写到分配范围之外，流程停了下来。多花的成本算出来了，省下多少人工返工还没有量过。</p>
+<p>要继续做，我会先挑一组能把两种方案真正区分开的任务。比如前端、后端单独测都能过，合起来却把金额单位弄错了。再比如评审通过之后，有人改了两行代码。给两组相同的任务，用一套它们事先没见过的独立检查来验收。</p>
+<p>如果新流程抓到了错误，再看它有没有把原本正确的交付也拦在门外。这笔账才算得比较完整。</p></section>
+<section id="interview"><h2>如果你准备把它讲给面试官听</h2>
+<p>下面三道题，先别急着展开。试着用自己的话讲一分钟。讲到卡住的地方，往往就能找到下一次值得做的实验。</p>
+<details><summary>工具搜索明明多问了几轮，为什么还可能更便宜？</summary><p>先算每轮少带了多少工具说明，再算多出来的搜索请求。固定任务，把工具数从 10 个加到 200 个，同时比较短对话和长对话。记录请求数、未缓存输入、首次有效调用时间和最终通过率。工具很少时，直接把说明给模型可能更划算。</p><p><a href="../#context-1">接着读 GCode 的上下文工程</a></p></details>
+<details><summary>三个工人同时干活，主管崩了，怎么接着干？</summary><p>先找已确认的提交和测试回执，再看数据库里哪些工单还停在执行中。回执已确认的成果可以复用。Git 已写入而数据库还没记下结果的任务，需要先对账。把进程分别杀在这两个时间点，观察重启后是否重复派工、丢掉提交或错误宣布成功。</p><p><a href="../#recovery-1">接着读 GCode 的故障恢复</a></p></details>
+<details><summary>电脑操作少了 40% 的模型请求，用户就会快 40% 吗？</summary><p>把一次操作拆开看，模型在等什么、电脑在等什么、窗口什么时候才真正可用。动作后重新读树也要花时间。最小的对照是固定模型、应用初始状态和验收条件，分别开关动作批处理与变化反馈。记录完整成功率、总耗时、中位数、慢例和重复动作，保留超时与失败记录。</p><p><a href="../#computer-1">接着读 GCode 的电脑操作</a></p></details>
+<h3>简历里，我会留下这个细节</h3>
+<p>「实现了多 Agent、自动测试、代码评审」可以讲。可如果只能选一句，我更愿意把那个早上十点零五分的故事留下来。</p>
+<blockquote>将测试和独立评审结果绑定到具体 Git 提交，集成后重新验证。通过进程中断、候选变更和回执缺失等场景，检查系统能否识别失效的交付证据。</blockquote>
+<p>这句话后面立刻就有问题可问。提交变了，哪些测试可以复用？进程倒在写数据库之前怎么办？到底有什么办法证明那两行改动没有破坏原来的功能？</p>
+<p>聊到这里，面试官已经能看见你碰到过什么麻烦、你是怎么判断的，以及你拿什么证明自己的判断。</p>
+<p>现在可以去倒那杯水了。希望回来时，三个窗口里没有三个等着你转发的「已完成」。</p></section>
+<section id="reading"><h2>原文与延伸阅读</h2>
+<p>本文是对 MiniMax Code 技术报告的中文通俗解读。程序员、登录故障和断网场景是帮助理解的例子。末两节是结合 GCode 的独立讨论。</p>
+<p class="source"><a href="https://github.com/MiniMax-AI/minimax-code/blob/main/docs/MiniMax_Code_Technical_Report_ZH.pdf">官方中文版 PDF</a> <a href="https://arxiv.org/html/2612.13801v1">英文论文及完整表格</a> <a href="https://github.com/MiniMax-AI/minimax-code">MiniMax Code 源码</a> <a href="https://github.com/MiniMax-AI/mcode-stack">团队 Skills</a></p>
+<p class="source">阅读与写作参考　<a href="https://xn--ygr25xpohxwz.com/blog/efficiency-and-care/">李勃老师《效率和用心》</a></p></section>
+<footer class="bottom"><a href="../">← 图解 GCode · 七个专题</a><a href="#top">回到顶部 ↑</a></footer></article></main>
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+const links=[...document.querySelectorAll('#toc a')],sections=links.map(a=>$(a.hash.slice(1)));
+function remember(k,v){try{localStorage.setItem('mh:'+k,v)}catch{}}
+function restore(k){try{return localStorage.getItem('mh:'+k)}catch{return null}}
+let size=Number(restore('size'))||18;
+function resize(n){size=Math.max(16,Math.min(24,n));root.style.setProperty('--fs',size+'px');$('less').disabled=size===16;$('more').disabled=size===24;remember('size',size);update()}
+function theme(mode){root.dataset.theme=mode;$('theme').textContent=mode==='dark'?'日间':'夜间';remember('mode',mode)}
+function menu(v){$('toc').classList.toggle('open',v);$('menu').setAttribute('aria-expanded',String(v))}
+$('menu').onclick=()=>menu(!$('toc').classList.contains('open'));$('more').onclick=()=>resize(size+2);$('less').onclick=()=>resize(size-2);$('theme').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
+document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&(e.target.closest('#toc a')||!e.target.closest('#toc')))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('toc').classList.contains('open')){menu(false);$('menu').focus()}});
+function update(){let pos=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=110)pos=i});let f=scrollY/Math.max(1,root.scrollHeight-innerHeight);if(f>.999)pos=sections.length-1;links.forEach((a,i)=>{if(i===pos)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});$('progress').style.width=Math.max(0,Math.min(100,100*f))+'%'}
+function compute(){let n=Number($('turns').value);$('count').value=n;$('last').value=(1000*n).toLocaleString('en-US');$('total').value=(500*n*(n+1)).toLocaleString('en-US')}
+$('turns').oninput=compute;theme(restore('mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));resize(size);compute();addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('load',update);document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',update));
+</script></body></html>
